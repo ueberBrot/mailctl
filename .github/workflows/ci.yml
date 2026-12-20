@@ -26,7 +26,7 @@ jobs:
         with:
           # PRs restore main's caches without filling storage with merge-ref copies.
           cache-save-if: ${{ github.ref == 'refs/heads/main' }}
-      - uses: taiki-e/install-action@b80e2bb2635f28eb98b9fce1e2f0887e1535c6b2  # v2.90.0
+      - uses: taiki-e/install-action@062d82859d20a0f57c83c675991076a8024f2d02  # v2.91.1
         with:
           tool: cargo-deny@0.20.2
       - name: Check Rust formatting
@@ -47,7 +47,7 @@ jobs:
         run: python3 scripts/acceptance/test_codex_mcp.py
       - name: Check offline release preparation and publication fixtures
         run: python3 tests/release.py
-      - uses: taiki-e/install-action@b80e2bb2635f28eb98b9fce1e2f0887e1535c6b2  # v2.90.0
+      - uses: taiki-e/install-action@062d82859d20a0f57c83c675991076a8024f2d02  # v2.91.1
         with:
           tool: release-plz@0.4.3
       - name: Check release policy against release-plz
