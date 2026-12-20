@@ -18,7 +18,7 @@ serde_json = { version = "1.0.154", optional = true }
 tokio = { version = "1.54.1", features = ["rt-multi-thread", "macros", "net", "io-util", "time", "process"], optional = true }
 tokio-rustls = { version = "0.26.6", default-features = false, features = ["ring", "tls12"], optional = true }
 tempfile = { version = "3.27.0", optional = true }
-serde-saphyr = { version = "=2.1.0", optional = true }
+serde-saphyr = { version = "=2.2.0", optional = true }
 jsonschema = { version = "0.60.2", default-features = false, optional = true }
 imap-proto = { version = "=0.17.0", optional = true }
 
