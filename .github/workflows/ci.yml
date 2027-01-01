@@ -22,11 +22,11 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions-rust-lang/setup-rust-toolchain@a188e68d0fd2bd36ad51dccb2b07ba6e75105f30  # v2.0.1; reads rust-toolchain.toml
+      - uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410  # v2.0.1; reads rust-toolchain.toml
         with:
           # PRs restore main's caches without filling storage with merge-ref copies.
           cache-save-if: ${{ github.ref == 'refs/heads/main' }}
-      - uses: taiki-e/install-action@062d82859d20a0f57c83c675991076a8024f2d02  # v2.91.1
+      - uses: taiki-e/install-action@f3a5dec8ce3745cc672898b7480dc5425573cb87  # v2.91.8
         with:
           tool: cargo-deny@0.20.2
       - name: Check Rust formatting
@@ -47,7 +47,7 @@ jobs:
         run: python3 scripts/acceptance/test_codex_mcp.py
       - name: Check offline release preparation and publication fixtures
         run: python3 tests/release.py
-      - uses: taiki-e/install-action@062d82859d20a0f57c83c675991076a8024f2d02  # v2.91.1
+      - uses: taiki-e/install-action@f3a5dec8ce3745cc672898b7480dc5425573cb87  # v2.91.8
         with:
           tool: release-plz@0.4.3
       - name: Check release policy against release-plz
@@ -65,7 +65,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions-rust-lang/setup-rust-toolchain@a188e68d0fd2bd36ad51dccb2b07ba6e75105f30  # v2.0.1
+      - uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410  # v2.0.2
         with:
           # Feature variants compile different dependency graphs and profiles.
           cache-key: ${{ matrix.features }}
@@ -116,7 +116,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions-rust-lang/setup-rust-toolchain@a188e68d0fd2bd36ad51dccb2b07ba6e75105f30  # v2.0.1
+      - uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410  # v2.0.2
         with:
           cache-save-if: ${{ github.ref == 'refs/heads/main' }}
       # Testcontainers starts GreenMail but needs a running Docker Engine.
@@ -163,7 +163,7 @@ jobs:
           persist-credentials: false
       - name: Set candidate paths
         run: python3 scripts/ci/candidate-jobs.py init
-      - uses: actions-rust-lang/setup-rust-toolchain@a188e68d0fd2bd36ad51dccb2b07ba6e75105f30  # v2.0.1
+      - uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410  # v2.0.2
         with:
           cache-shared-key: native-credentials
           cache-save-if: ${{ github.ref == 'refs/heads/main' }}
@@ -286,7 +286,7 @@ jobs:
           persist-credentials: false
       - name: Set candidate paths
         run: python3 scripts/ci/candidate-jobs.py init
-      - uses: actions-rust-lang/setup-rust-toolchain@a188e68d0fd2bd36ad51dccb2b07ba6e75105f30  # v2.0.1
+      - uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410  # v2.0.2
         with:
           cache-shared-key: linux-candidate
           cache-save-if: ${{ github.ref == 'refs/heads/main' }}
@@ -411,7 +411,7 @@ jobs:
           persist-credentials: false
       - name: Set candidate paths
         run: python scripts/ci/candidate-jobs.py init
-      - uses: actions-rust-lang/setup-rust-toolchain@a188e68d0fd2bd36ad51dccb2b07ba6e75105f30  # v2.0.1
+      - uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410  # v2.0.2
         with:
           cache-shared-key: windows-candidate
           cache-save-if: ${{ github.ref == 'refs/heads/main' }}
@@ -528,7 +528,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions-rust-lang/setup-rust-toolchain@a188e68d0fd2bd36ad51dccb2b07ba6e75105f30  # v2.0.1
+      - uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410  # v2.0.2
         with:
           cache-save-if: ${{ github.ref == 'refs/heads/main' }}
       - name: Lint isolated access
